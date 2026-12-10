@@ -27,10 +27,18 @@ def check_entry(entry: str) -> None:
     entry.encode("utf-8")
 
 
+def verify_output() -> None:
+    """Re-read the written file and confirm it holds exactly the entry."""
+    written = OUTPUT_PATH.read_bytes()
+    if written != ENTRY.encode("utf-8"):
+        raise ValueError("verification failed: /output/entry.txt differs from ENTRY")
+
+
 def main() -> int:
     check_entry(ENTRY)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(ENTRY, encoding="utf-8")
+    verify_output()
     return 0
 
 
